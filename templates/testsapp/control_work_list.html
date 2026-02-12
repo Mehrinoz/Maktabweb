@@ -1,0 +1,79 @@
+{% extends "testsapp/base.html" %}
+{% block title %}Nazorat ishlari{% endblock %}
+{% block nav_control %}active{% endblock %}
+{% block content %}
+  <h1>Nazorat ishlari</h1>
+
+  {% if can_manage_control_work and classes %}
+    <div class="top-actions">
+      <span style="font-weight:700;color:#1B5E20;">Sinfni tanlang:</span>
+    </div>
+    <div class="grade-tabs">
+      {% for c in classes %}
+        <a href="?class={{ c.id }}" class="grade-tab {% if selected_class and selected_class.id == c.id %}active{% endif %}">
+          {{ c.level }}-sinf
+        </a>
+      {% endfor %}
+    </div>
+    {% if selected_class %}
+      <p style="text-align:center;margin-top:10px;">
+        Tanlangan sinf: <b>{{ selected_class }}</b>
+        &nbsp;|&nbsp;
+        <a href="{% url 'testsapp:control_work_add' selected_class.id %}" class="btn-resource btn-add">
+          <i class="fas fa-plus"></i> Nazorat ishi qo'shish
+        </a>
+      </p>
+    {% endif %}
+  {% elif can_manage_control_work %}
+    <div class="alert-warning">Sizga hali sinflar biriktirilmagan. Admin paneldan sinflarni biriktiring.</div>
+  {% endif %}
+
+  {% if control_works %}
+    <div class="document-list">
+      {% for w in control_works %}
+        <div class="document-item">
+          <div class="document-header">
+            <a href="{% url 'testsapp:control_work_detail' w.id %}">{{ forloop.counter }}. {{ w.title }}</a>
+            <div class="document-actions">
+              <a href="{% url 'testsapp:control_work_detail' w.id %}" class="download-btn">
+                {% if request.user.role == 'teacher' %}Natijalarni ko'rish{% else %}Ochish{% endif %}
+              </a>
+              {% if can_manage_control_work %}
+                <a href="{% url 'testsapp:control_work_results_excel' w.id %}" class="btn-resource btn-results" title="Excel fayl yuklab olish">
+                  <i class="fas fa-file-excel"></i> Sinf natijalari
+                </a>
+                <a href="{% url 'testsapp:control_work_edit' w.id %}" class="btn-resource btn-edit">
+                  <i class="fas fa-pen"></i> Tahrirlash
+                </a>
+                <form method="post" action="{% url 'testsapp:control_work_delete' w.id %}" class="btn-delete-form" onsubmit="return confirm('Ushbu nazorat ishini o\'chirishga ishonchingiz komilmi?');">
+                  {% csrf_token %}
+                  <button type="submit" class="btn-resource btn-delete">
+                    <i class="fas fa-trash-alt"></i> O'chirish
+                  </button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+          <p class="document-desc">
+            {{ w.subject.name }} {% if w.school_class %} — {{ w.school_class }}{% endif %}
+            {% if request.user.role == 'student' %}
+              <br>
+              <b>Urinishlar:</b> {{ w.attempts_used|default:0 }} / {{ w.max_attempts_display }}
+              {% if w.can_attempt_more %}
+                <span style="color:#1B5E20;"> — Yana topshirish mumkin</span>
+              {% else %}
+                <span style="color:#c62828;"> — Barcha urinishlar ishlatilgan</span>
+              {% endif %}
+            {% endif %}
+            {% if request.user.role == 'teacher' %}
+              <br><b>Topshirganlar:</b> {{ w.submissions_count|default:0 }} ta o'quvchi
+            {% endif %}
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert-warning">Nazorat ishlari topilmadi.</div>
+  {% endif %}
+{% endblock %}
+

@@ -1,0 +1,41 @@
+{% extends "testsapp/base.html" %}
+{% block title %}Uyga vazifa (O'qtuvchi){% endblock %}
+{% block nav_homework %}active{% endblock %}
+{% block content %}
+<div class="teacher-detail-page">
+  <a href="{% url 'testsapp:homework_list' %}" class="back-link"><i class="fas fa-arrow-left"></i> Uyga vazifalarga qaytish</a>
+
+  <div class="page-header">
+    <h1 class="page-title">{{ homework.title }} — (O'qtuvchi)</h1>
+  </div>
+
+  <div class="meta-bar">
+    <span><i class="fas fa-book"></i> Fan: {{ homework.subject.name }}</span>
+    {% if homework.school_class %}
+    <span><i class="fas fa-users-class"></i> Sinf: {{ homework.school_class }}</span>
+    {% endif %}
+    <span><i class="fas fa-clock"></i> Vaqt: {{ homework.start_time|date:"d.m.Y, H:i" }} → {{ homework.deadline|date:"d.m.Y, H:i" }}</span>
+  </div>
+
+  <div class="section-card">
+    <h2 class="section-title"><i class="fas fa-user-check"></i> Topshirganlar</h2>
+    <div class="section-body">
+      {% if submissions %}
+      <ul class="submission-list">
+        {% for s in submissions %}
+        <li class="submission-item">
+          <span class="student-name"><i class="fas fa-user-graduate"></i> {{ s.student.full_name|default:s.student.username }}</span>
+          <a href="{% url 'testsapp:homework_result' s.id %}" class="btn-result"><i class="fas fa-chart-line"></i> Natijani ko'rish</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="empty-state">
+        <i class="fas fa-clipboard-list"></i>
+        <p>Hali hech kim topshirmagan.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "testsapp/base.html" %}
+{% block title %}Savollar{% endblock %}
+{% block nav_questions %}active{% endblock %}
+{% block content %}
+  <h1>Savollar</h1>
+
+  {% if request.user.role != 'student' and classes %}
+    <div class="top-actions">
+      <span style="font-weight:700;color:#1B5E20;">Sinfni tanlang:</span>
+    </div>
+    <div class="grade-tabs">
+      {% for c in classes %}
+        <a href="?class={{ c.id }}" class="grade-tab {% if selected_class and selected_class.id == c.id %}active{% endif %}">
+          {{ c.level }}-sinf
+        </a>
+      {% endfor %}
+    </div>
+    {% if selected_class %}
+      <p style="text-align:center;margin-top:10px;">
+        Tanlangan sinf: <b>{{ selected_class }}</b>
+        {% if request.user.role == 'teacher' %}
+          &nbsp;|&nbsp;
+          <a href="{% url 'testsapp:question_task_add' selected_class.id %}" class="btn-resource btn-add">
+            <i class="fas fa-plus"></i> Savol qo'shish
+          </a>
+        {% endif %}
+      </p>
+    {% endif %}
+  {% endif %}
+
+  {% if tasks %}
+    <div class="document-list">
+      {% for t in tasks %}
+        <div class="document-item">
+          <div class="document-header">
+            <a href="{% url 'testsapp:question_task_detail' t.id %}">{{ forloop.counter }}. {{ t.title }}</a>
+            <div class="document-actions">
+              <a href="{% url 'testsapp:question_task_detail' t.id %}" class="download-btn">
+                {% if request.user.role == 'teacher' %}Topshirganlar{% else %}Ochish{% endif %}
+              </a>
+              {% if request.user.role != 'student' %}
+                <a href="{% url 'testsapp:question_task_results_excel' t.id %}" class="btn-resource btn-results" title="Excel fayl yuklab olish">
+                  <i class="fas fa-file-excel"></i> Natijalar
+                </a>
+                <a href="{% url 'testsapp:question_task_edit' t.id %}" class="btn-resource btn-edit">
+                  <i class="fas fa-pen"></i> Tahrirlash
+                </a>
+                <form method="post"
+                      action="{% url 'testsapp:question_task_delete' t.id %}"
+                      class="btn-delete-form"
+                      onsubmit="return confirm('Ushbu savolni o\'chirishga ishonchingiz komilmi?');">
+                  {% csrf_token %}
+                  <button type="submit" class="btn-resource btn-delete">
+                    <i class="fas fa-trash-alt"></i> O'chirish
+                  </button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+          <p class="document-desc">
+            {{ t.subject.name }} — {{ t.school_class }}<br>
+            {% if request.user.role == 'student' %}
+              <b>Urinishlar:</b> {{ t.attempts_used|default:0 }} / {{ t.max_attempts_display }}
+              {% if t.can_attempt_more %}
+                <span style="color:#1B5E20;"> — Yana topshirish mumkin</span>
+              {% else %}
+                <span style="color:#c62828;"> — Barcha urinishlar ishlatilgan</span>
+              {% endif %}
+            {% else %}
+              <b>Topshirganlar:</b> {{ t.submissions_count|default:0 }} ta o'quvchi
+            {% endif %}
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert-warning">Savollar (faylli topshiriqlar) topilmadi.</div>
+  {% endif %}
+{% endblock %}
+

@@ -1,0 +1,85 @@
+{% extends "testsapp/base.html" %}
+{% block title %}Nazorat ishi (O'qtuvchi){% endblock %}
+{% block nav_control %}active{% endblock %}
+{% block content %}
+<div class="teacher-detail-page">
+  <a href="{% url 'testsapp:control_work_list' %}" class="back-link"><i class="fas fa-arrow-left"></i> Nazorat ishlariga qaytish</a>
+
+  <div class="page-header">
+    <h1 class="page-title">{{ work.title }} — (O'qtuvchi)</h1>
+  </div>
+
+  <div class="meta-bar">
+    <span><i class="fas fa-book"></i> Fan: {{ work.subject.name }}</span>
+    {% if work.school_class %}
+    <span><i class="fas fa-users-class"></i> Sinf: {{ work.school_class }}</span>
+    {% endif %}
+    <span><i class="fas fa-calendar-plus"></i> Yaratilgan: {{ work.created_at|date:"d.m.Y, H:i" }}</span>
+    <a href="{% url 'testsapp:control_work_results_excel' work.id %}" class="btn-excel-download" title="Excel fayl yuklab olish"><i class="fas fa-file-excel"></i> Excel yuklab olish</a>
+  </div>
+
+  <div class="section-card">
+    <h2 class="section-title"><i class="fas fa-list-ol"></i> Savollar</h2>
+    <div class="section-body">
+      <a href="{% url 'testsapp:control_work_question_add' work.id %}" class="btn-add-question"><i class="fas fa-plus"></i> Savol qo'shish</a>
+      {% if questions %}
+      <ol class="question-list">
+        {% for q in questions %}
+        <li class="question-item question-item-manage">
+          <span class="question-num">{{ forloop.counter }}</span>
+          <span class="question-text">{{ q.text }}</span>
+          <div class="question-actions">
+            <a href="{% url 'testsapp:control_work_question_edit' work.id q.id %}" class="btn-edit-question" title="Tahrirlash"><i class="fas fa-edit"></i></a>
+            <form method="post" action="{% url 'testsapp:control_work_question_delete' work.id q.id %}" class="form-delete-question" onsubmit="return confirm('Ushbu savolni o\'chirishni xohlaysizmi?');">
+              {% csrf_token %}
+              <button type="submit" class="btn-delete-question" title="O'chirish"><i class="fas fa-trash-alt"></i></button>
+            </form>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <div class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <p>Savollar yo'q. «Savol qo'shish» orqali birinchi savolni qo'shing.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2 class="section-title"><i class="fas fa-user-check"></i> Topshirganlar</h2>
+    <div class="section-body">
+      {% if submissions %}
+      <ul class="submission-list">
+        {% for s in submissions %}
+        <li class="submission-item">
+          <span class="student-name"><i class="fas fa-user-graduate"></i> {{ s.student.full_name|default:s.student.username }}</span>
+          <a href="{% url 'testsapp:control_work_result' s.id %}" class="btn-result"><i class="fas fa-chart-line"></i> Natijani ko'rish</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="empty-state">
+        <i class="fas fa-clipboard-list"></i>
+        <p>Hali hech kim topshirmagan.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+<style>
+  .meta-bar .btn-excel-download { display: inline-flex; align-items: center; gap: 6px; background: #1B5E20; color: white; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+  .meta-bar .btn-excel-download:hover { background: #2E7D32; color: white; }
+  .btn-add-question { display: inline-flex; align-items: center; gap: 8px; background: #2E7D32; color: white; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-bottom: 1rem; }
+  .btn-add-question:hover { background: #1B5E20; color: white; }
+  .question-item-manage { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+  .question-item-manage .question-text { flex: 1; min-width: 0; }
+  .question-item-manage .question-actions { display: flex; align-items: center; gap: 6px; }
+  .form-delete-question { display: inline; }
+  .btn-edit-question, .btn-delete-question { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; border: none; cursor: pointer; text-decoration: none; color: #1B5E20; background: #E8F5E9; }
+  .btn-edit-question:hover { background: #C8E6C9; color: #0D3D0D; }
+  .btn-delete-question { color: #c62828; background: #FFEBEE; }
+  .btn-delete-question:hover { background: #FFCDD2; color: #b71c1c; }
+</style>
+{% endblock %}

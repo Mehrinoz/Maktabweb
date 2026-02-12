@@ -1,0 +1,66 @@
+{% extends "testsapp/base.html" %}
+{% block title %}Fan resurslari{% endblock %}
+{% block nav_resources %}active{% endblock %}
+{% block content %}
+  <h1>Fan resurslari</h1>
+
+  <div class="top-actions">
+    {% if school_class %}
+      <div style="font-weight:700;color:#1B5E20;">{{ grade }}-sinf</div>
+      {% if can_manage_resources %}
+        <a href="{% url 'testsapp:resource_add' grade %}" class="btn-resource btn-add">
+          <i class="fas fa-plus"></i> Resurs qo'shish
+        </a>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  {% comment %}O'quvchi va o'qituvchi faqat biriktirilgan sinf(lar)ini ko'radi; admin barcha 1-11 ni ko'radi{% endcomment %}
+  <div class="grade-tabs">
+    {% for g in allowed_grades %}
+      <a class="grade-tab {% if grade == g %}active{% endif %}" href="{% url 'testsapp:subject_resources_by_grade' g %}">{{ g }}</a>
+    {% empty %}
+      {% if grade %}
+        <span class="grade-tab active">{{ grade }}-sinf</span>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  {% if resources %}
+    <div class="document-list">
+      {% for r in resources %}
+        <div class="document-item">
+          <div class="document-header">
+            <a href="{% url 'testsapp:download_resource' r.id %}">{{ forloop.counter }}. {{ r.title }}</a>
+            <div class="document-actions">
+              <a href="{% url 'testsapp:download_resource' r.id %}" class="download-btn">
+                <i class="fas fa-download"></i> Yuklab olish
+              </a>
+              {% if can_manage_resources %}
+                <a href="{% url 'testsapp:resource_edit' r.id %}" class="btn-resource btn-edit">
+                  <i class="fas fa-pen"></i> Tahrirlash
+                </a>
+                <form method="post" action="{% url 'testsapp:resource_delete' r.id %}" class="btn-delete-form" onsubmit="return confirm('Ushbu resursni o\'chirishga ishonchingiz komilmi?');">
+                  {% csrf_token %}
+                  <button type="submit" class="btn-resource btn-delete">
+                    <i class="fas fa-trash-alt"></i> O'chirish
+                  </button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+          <p class="document-desc">
+            {% if r.description %}
+              {{ r.description|truncatewords:20 }}
+            {% else %}
+              {{ r.subject.name }}
+            {% endif %}
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert-warning">Bu sinf uchun resurslar yo'q.</div>
+  {% endif %}
+{% endblock %}
+

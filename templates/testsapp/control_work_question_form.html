@@ -1,0 +1,46 @@
+{% extends "testsapp/base.html" %}
+{% block title %}{% if is_edit %}Savolni tahrirlash{% else %}Savol qo'shish{% endif %}{% endblock %}
+{% block nav_control %}active{% endblock %}
+{% block content %}
+  <div class="control-work-form-page">
+    <a href="{% url 'testsapp:control_work_detail' work.id %}" class="back-link"><i class="fas fa-arrow-left"></i> Nazorat ishiga qaytish</a>
+    <h1>{% if is_edit %}Savolni tahrirlash{% else %}Savol qo'shish{% endif %} — {{ work.title }}</h1>
+
+    <div class="control-work-form-card">
+      <form method="post" action="" class="control-work-form">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+              <div class="form-errors">{{ field.errors.0 }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-save"></i> {% if is_edit %}Saqlash{% else %}Qo'shish{% endif %}
+          </button>
+          <a href="{% url 'testsapp:control_work_detail' work.id %}" class="btn-cancel">Bekor qilish</a>
+        </div>
+      </form>
+    </div>
+  </div>
+  <style>
+    .control-work-form-page { max-width: 600px; margin: 0 auto; }
+    .control-work-form-page .back-link { display: inline-block; margin-bottom: 1rem; color: #1B5E20; text-decoration: none; font-weight: 600; }
+    .control-work-form-page .back-link:hover { text-decoration: underline; }
+    .control-work-form-page h1 { text-align: center; color: #1B5E20; margin-bottom: 1.5rem; font-size: 1.5rem; }
+    .control-work-form-card { background: #E8F5E9; padding: 1.5rem; border-radius: 12px; border: 1px solid #C8E6C9; }
+    .control-work-form .form-group { margin-bottom: 1.25rem; }
+    .control-work-form label { display: block; font-weight: 600; color: #1B5E20; margin-bottom: 6px; }
+    .control-work-form input[type="text"], .control-work-form input[type="number"], .control-work-form textarea, .control-work-form select, .control-work-form .form-input { width: 100%; padding: 10px 12px; border: 1px solid #A5D6A7; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+    .control-work-form .form-errors { color: #c62828; font-size: 0.9rem; margin-top: 4px; }
+    .control-work-form .form-actions { display: flex; gap: 12px; margin-top: 1.5rem; flex-wrap: wrap; }
+    .control-work-form .btn-submit { background: #2E7D32; color: white; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .control-work-form .btn-submit:hover { background: #1B5E20; }
+    .control-work-form .btn-cancel { background: #fff; color: #555; padding: 10px 20px; border: 1px solid #ccc; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .control-work-form .btn-cancel:hover { background: #f5f5f5; }
+  </style>
+{% endblock %}

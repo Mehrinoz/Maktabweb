@@ -1,0 +1,316 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+h1, h2 {
+    padding: 10px;
+    text-align: center;
+    color: #1B5E20;
+}
+.search-form {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+.search-form input {
+    width: 50%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px 0 0 8px;
+}
+.search-form button {
+    padding: 10px 20px;
+    background: #2E7D32;
+    color: white;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+}
+.search-form button:hover {
+    background: #1B5E20;
+}
+.document-list {
+    margin-top: 20px;
+}
+.document-item {
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #C8E6C9;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.document-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.document-header > a:first-child {
+    text-decoration: none;
+    color: #1B5E20;
+    font-weight: bold;
+}
+.document-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.download-btn {
+    background: #2E7D32;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    transition: background 0.2s;
+}
+.download-btn:hover {
+    background: #1B5E20;
+}
+.download-btn i {
+    margin-right: 5px;
+}
+.btn-resource {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+    border: none;
+    cursor: pointer;
+}
+.btn-add {
+    background: #2E7D32;
+    color: white;
+}
+.btn-add:hover {
+    background: #1B5E20;
+    color: white;
+}
+.btn-edit {
+    background: #1565C0;
+    color: white;
+}
+.btn-edit:hover {
+    background: #0D47A1;
+    color: white;
+}
+.btn-results {
+    background: #2E7D32;
+    color: white;
+}
+.btn-results:hover {
+    background: #1B5E20;
+    color: white;
+}
+.btn-delete-form {
+    display: inline;
+}
+.btn-delete {
+    background: #c62828;
+    color: white;
+}
+.btn-delete:hover {
+    background: #b71c1c;
+    color: white;
+}
+.document-desc {
+    margin-top: 10px;
+    color: #555;
+    font-size: 0.95em;
+}
+.contact {
+    padding: 20px;
+    background: #A5D6A7;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.contact p {
+    margin: 5px 0;
+}
+.navbar {
+    background: #539852;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+.navbar ul li {
+    margin: 0 15px;
+}
+.navbar ul li a {
+    color: #eff7ec;
+    text-decoration: none;
+    font-size: 18px;
+}
+.navbar ul li a:hover,
+.navbar ul li a.active {
+    color: #05390b;
+}
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ffeeba;
+    margin: 20px 0;
+    text-align: center;
+}
+
+/* ========== O'qituvchi detail sahifalari (nazorat / uyga vazifa) ========== */
+.teacher-detail-page { max-width: 900px; margin: 0 auto; }
+.teacher-detail-page .page-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #e8f5e9;
+}
+.teacher-detail-page .page-title {
+    font-size: 1.6rem;
+    color: #1B5E20;
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+}
+.teacher-detail-page .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1rem;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+.teacher-detail-page .meta-bar span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #2E7D32;
+    font-weight: 500;
+}
+.teacher-detail-page .meta-bar span i { opacity: 0.9; }
+.teacher-detail-page .section-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid #e0e0e0;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+.teacher-detail-page .section-title {
+    margin: 0;
+    padding: 0.9rem 1.2rem;
+    background: #2E7D32;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.teacher-detail-page .section-body { padding: 1rem 1.2rem; }
+.teacher-detail-page .question-list { list-style: none; margin: 0; padding: 0; }
+.teacher-detail-page .question-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s;
+}
+.teacher-detail-page .question-item:last-child { border-bottom: none; }
+.teacher-detail-page .question-item:hover { background: #f8fdf8; }
+.teacher-detail-page .question-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    background: #2E7D32;
+    color: #fff;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+.teacher-detail-page .question-text { color: #333; flex: 1; }
+.teacher-detail-page .submission-list { list-style: none; margin: 0; padding: 0; }
+.teacher-detail-page .submission-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.5rem;
+    background: #f5f9f5;
+    border-radius: 10px;
+    border: 1px solid #e8f5e9;
+    transition: box-shadow 0.2s;
+}
+.teacher-detail-page .submission-item:hover { box-shadow: 0 2px 8px rgba(46,125,50,0.15); }
+.teacher-detail-page .submission-item .student-name {
+    font-weight: 600;
+    color: #1B5E20;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.teacher-detail-page .submission-item .student-name i { color: #2E7D32; }
+.teacher-detail-page .btn-result {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    background: #2E7D32;
+    color: #fff !important;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+.teacher-detail-page .btn-result:hover { background: #1B5E20; }
+.teacher-detail-page .empty-state {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #666;
+    background: #fafafa;
+    border-radius: 10px;
+    border: 1px dashed #ddd;
+}
+.teacher-detail-page .empty-state i { font-size: 2rem; color: #bbb; margin-bottom: 0.5rem; display: block; }
+.teacher-detail-page .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #2E7D32;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+.teacher-detail-page .back-link:hover { color: #1B5E20; text-decoration: underline; }

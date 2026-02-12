@@ -1,0 +1,78 @@
+{% extends "testsapp/base.html" %}
+{% block title %}Uyga vazifa{% endblock %}
+{% block nav_homework %}active{% endblock %}
+{% block content %}
+  <h1>Testni ishlash</h1>
+  <p style="text-align:center;">
+    <b>Fan:</b> {{ homework.subject.name }}
+    {% if homework.school_class %} | <b>Sinf:</b> {{ homework.school_class }}{% endif %}<br>
+    <span class="document-desc">
+      Vaqt: {{ homework.start_time|date:"d.m.Y, H:i" }} → {{ homework.deadline|date:"d.m.Y, H:i" }}
+      {% if homework.description %}<br>{{ homework.description }}{% endif %}
+    </span>
+  </p>
+
+  {% if attempts_used %}
+    <p style="text-align:center;margin-bottom:6px;">
+      <b>Urinishlar:</b> {{ attempts_used }} / {{ max_attempts }}.
+      {% if last_submission and last_submission.score %}
+        So'nggi ball: {{ last_submission.score }}.
+      {% endif %}
+    </p>
+  {% endif %}
+
+  {% if last_submission and last_submission.teacher_comment %}
+    <div class="document-list" style="max-width:700px;margin:0 auto 12px;">
+      <div class="document-item" style="background:#fff7e6;border:1px solid #facc6b;">
+        <div class="document-header">
+          <span style="font-weight:600;color:#92400e;">O'qituvchi izohi (oxirgi urinish)</span>
+        </div>
+        <p class="document-desc" style="margin-top:6px; white-space:pre-wrap;color:#713f12;">
+          {{ last_submission.teacher_comment }}
+        </p>
+      </div>
+    </div>
+  {% endif %}
+
+  {% if questions %}
+    <p style="text-align:center;margin-bottom:10px;">Savollar soni: {{ questions|length }}</p>
+    <form method="post" action="{% url 'testsapp:homework_submit' homework.id %}">
+      {% csrf_token %}
+
+      <div class="document-list">
+        {% for q in questions %}
+          <div class="document-item">
+            <div class="document-header">
+              <span>Savol {{ forloop.counter }} / {{ questions|length }}</span>
+            </div>
+            <p class="document-desc">{{ q.text }}</p>
+            <div>
+              {% for a in q.answer_options.all %}
+                <label style="display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 10px;border-radius:6px;background:#f8fafc;border:1px solid #e2e8f0;">
+                  <input type="radio"
+                         name="question_{{ q.id }}"
+                         value="{{ a.id }}"
+                         style="accent-color:#2E7D32;">
+                  <span>{{ a.text }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div style="text-align:center;margin-top:15px;">
+        <button type="submit"
+                style="padding:10px 24px;border:none;border-radius:8px;background:#2E7D32;color:#fff;font-weight:600;cursor:pointer;">
+          Topshirish
+        </button>
+      </div>
+    </form>
+  {% else %}
+    <div class="alert-warning">
+      Ushbu testda hali savollar yo'q. Keyinroq qaytib kiring yoki o'qituvchiga murojaat qiling.
+      <p style="margin-top:10px;"><a href="{% url 'testsapp:homework_list' %}" style="color:#1B5E20;font-weight:600;">← Uyga vazifalar ro'yxatiga qaytish</a></p>
+    </div>
+  {% endif %}
+{% endblock %}
+

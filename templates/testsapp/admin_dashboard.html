@@ -1,0 +1,14 @@
+{% extends "testsapp/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+{% block content %}
+  <h1>Admin dashboard</h1>
+  <ul>
+    <li><b>O'qtuvchilar:</b> {{ teachers_count }}</li>
+    <li><b>O'quvchilar:</b> {{ students_count }}</li>
+    <li><b>Fanlar:</b> {{ subjects_count }}</li>
+    <li><b>Sinflar:</b> {{ classes_count }}</li>
+  </ul>
+  <p><a href="{% url 'admin:index' %}">Admin panelga kirish</a></p>
+{% endblock %}
+

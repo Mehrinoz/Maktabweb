@@ -1,0 +1,135 @@
+{% extends "testsapp/base.html" %}
+{% block title %}O'qituvchi paneli{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+{% block content %}
+<div class="teacher-dashboard">
+  <header class="dashboard-header">
+    <h1 class="dashboard-title">O'qituvchi paneli</h1>
+    <p class="dashboard-subtitle">Boshqaruv va tezkor ma'lumotlar</p>
+  </header>
+
+  {# Profil kartochkasi #}
+  <section class="dashboard-section">
+    <div class="profile-card">
+      <div class="profile-avatar">
+        <i class="fas fa-user-tie"></i>
+      </div>
+      <div class="profile-info">
+        <h2 class="profile-name">{{ request.user.full_name|default:request.user.username }}</h2>
+        <span class="profile-role"><i class="fas fa-graduation-cap"></i> {{ request.user.get_role_display }}</span>
+        <div class="profile-subjects">
+          <span class="label"><i class="fas fa-book-open"></i> Fanlar:</span>
+          {% if subjects %}
+            <span class="value">{% for s in subjects %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
+          {% else %}
+            <span class="value muted">Hali fanlar biriktirilmagan</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# Tezkor bo'limlar: Uyga vazifa va Nazorat ishlari #}
+  <section class="dashboard-section">
+    <h2 class="section-title">Bo'limlar</h2>
+    <div class="action-cards">
+      <a href="{% url 'testsapp:homework_list' %}" class="action-card action-card-homework">
+        <div class="action-card-icon">
+          <i class="fas fa-file-alt"></i>
+        </div>
+        <div class="action-card-body">
+          <h3 class="action-card-title">Uyga vazifalar</h3>
+          <p class="action-card-desc">
+            Excel orqali testlarni yuklang, sinflarga biriktiring va o'quvchilar natijalarini ko'ring.
+          </p>
+          <span class="action-card-link">Barchasini ko'rish <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+      <a href="{% url 'testsapp:control_work_list' %}" class="action-card action-card-control">
+        <div class="action-card-icon">
+          <i class="fas fa-clipboard-check"></i>
+        </div>
+        <div class="action-card-body">
+          <h3 class="action-card-title">Nazorat ishlari</h3>
+          <p class="action-card-desc">
+            Nazorat ishlarini yarating, sinflarga biriktiring, javoblarni ko'ring va izoh yozing.
+          </p>
+          <span class="action-card-link">Barchasini ko'rish <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  {# Biriktirilgan sinflar — faqat ma'lumot, qo'shish tugmalari yo'q #}
+  <section class="dashboard-section">
+    <h2 class="section-title">Biriktirilgan sinflar</h2>
+    {% if classes_info %}
+    <div class="classes-grid">
+      {% for item in classes_info %}
+      <div class="class-card">
+        <div class="class-card-header">
+          <span class="class-number">{{ forloop.counter }}</span>
+          <span class="class-name">{{ item.class }}</span>
+        </div>
+        <div class="class-card-meta">
+          <i class="fas fa-user-graduate"></i>
+          <span>O'quvchilar: {{ item.students_count }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state-card">
+      <i class="fas fa-users-slash"></i>
+      <p>Sizga hali sinflar biriktirilmagan.</p>
+      <span class="hint">Admin paneldan sinflarni biriktiring.</span>
+    </div>
+    {% endif %}
+  </section>
+</div>
+
+<style>
+  .teacher-dashboard { max-width: 900px; margin: 0 auto; padding: 0 0 2rem; }
+  .dashboard-header { text-align: center; margin-bottom: 2rem; }
+  .dashboard-title { font-size: 1.75rem; color: #1B5E20; margin: 0 0 0.35rem; font-weight: 700; }
+  .dashboard-subtitle { color: #558b2f; font-size: 0.95rem; margin: 0; opacity: 0.9; }
+
+  .dashboard-section { margin-bottom: 2rem; }
+  .section-title { font-size: 1.1rem; color: #2E7D32; margin: 0 0 1rem; font-weight: 600; padding-bottom: 0.5rem; border-bottom: 2px solid #C8E6C9; }
+
+  .profile-card { display: flex; align-items: center; gap: 1.25rem; background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%); border-radius: 16px; padding: 1.5rem; border: 1px solid #A5D6A7; box-shadow: 0 4px 12px rgba(27, 94, 32, 0.08); }
+  .profile-avatar { width: 56px; height: 56px; border-radius: 50%; background: #2E7D32; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+  .profile-info { flex: 1; min-width: 0; }
+  .profile-name { margin: 0 0 0.25rem; font-size: 1.25rem; color: #1B5E20; font-weight: 700; }
+  .profile-role { font-size: 0.9rem; color: #558b2f; display: inline-flex; align-items: center; gap: 6px; }
+  .profile-subjects { margin-top: 0.5rem; font-size: 0.95rem; }
+  .profile-subjects .label { color: #2E7D32; font-weight: 600; margin-right: 6px; }
+  .profile-subjects .value.muted { color: #81c784; font-style: italic; }
+
+  .action-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .action-card { display: flex; gap: 1rem; background: #fff; border-radius: 14px; padding: 1.25rem; border: 1px solid #C8E6C9; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; align-items: flex-start; }
+  .action-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(27, 94, 32, 0.12); border-color: #A5D6A7; }
+  .action-card-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0; }
+  .action-card-homework .action-card-icon { background: #E8F5E9; color: #2E7D32; }
+  .action-card-control .action-card-icon { background: #E3F2FD; color: #1565C0; }
+  .action-card-body { flex: 1; min-width: 0; }
+  .action-card-title { margin: 0 0 0.4rem; font-size: 1.1rem; color: #1B5E20; font-weight: 600; }
+  .action-card-desc { margin: 0 0 0.75rem; font-size: 0.9rem; color: #555; line-height: 1.45; }
+  .action-card-link { font-size: 0.9rem; font-weight: 600; color: #2E7D32; display: inline-flex; align-items: center; gap: 6px; }
+  .action-card:hover .action-card-link { text-decoration: underline; }
+
+  .classes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .class-card { background: #fff; border-radius: 12px; padding: 1.25rem; border: 1px solid #C8E6C9; transition: box-shadow 0.2s; }
+  .class-card:hover { box-shadow: 0 6px 16px rgba(27, 94, 32, 0.1); }
+  .class-card-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+  .class-number { width: 28px; height: 28px; border-radius: 8px; background: #E8F5E9; color: #1B5E20; display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; }
+  .class-name { font-weight: 600; color: #1B5E20; font-size: 1.05rem; }
+  .class-card-meta { font-size: 0.9rem; color: #558b2f; display: flex; align-items: center; gap: 8px; }
+  .class-card-meta i { opacity: 0.85; }
+
+  .empty-state-card { text-align: center; padding: 2rem; background: #f5f5f5; border-radius: 12px; border: 1px dashed #bdbdbd; color: #757575; }
+  .empty-state-card i { font-size: 2rem; margin-bottom: 0.75rem; display: block; opacity: 0.6; }
+  .empty-state-card p { margin: 0 0 0.25rem; font-weight: 600; }
+  .empty-state-card .hint { font-size: 0.9rem; opacity: 0.9; }
+</style>
+{% endblock %}

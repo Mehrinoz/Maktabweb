@@ -1,0 +1,61 @@
+{% extends "testsapp/base.html" %}
+{% block title %}Nazorat ishi{% endblock %}
+{% block nav_control %}active{% endblock %}
+{% block content %}
+  <h1>{{ work.title }}</h1>
+  <p><b>Fan:</b> {{ work.subject.name }} {% if work.school_class %} | <b>Sinf:</b> {{ work.school_class }}{% endif %}</p>
+  {% if work.description %}<p class="document-desc" style="text-align:center;">{{ work.description }}</p>{% endif %}
+
+  {% if attempts_used %}
+    <p style="text-align:center;margin-bottom:6px;">
+      <b>Urinishlar:</b> {{ attempts_used }} / {{ max_attempts }}.
+      {% if last_submission and last_submission.score %}
+        So'nggi ball: {{ last_submission.score }}.
+      {% endif %}
+    </p>
+  {% endif %}
+
+  {% if last_submission and last_submission.teacher_comment %}
+    <div class="document-list" style="max-width:700px;margin:0 auto 12px;">
+      <div class="document-item" style="background:#fff7e6;border:1px solid #facc6b;">
+        <div class="document-header">
+          <span style="font-weight:600;color:#92400e;">O'qituvchi izohi (oxirgi urinish)</span>
+        </div>
+        <p class="document-desc" style="margin-top:6px; white-space:pre-wrap;color:#713f12;">
+          {{ last_submission.teacher_comment }}
+        </p>
+      </div>
+    </div>
+  {% endif %}
+
+  <form method="post" action="{% url 'testsapp:control_work_submit' work.id %}">
+    {% csrf_token %}
+
+    {% if questions %}
+      <div class="document-list">
+        {% for q in questions %}
+          <div class="document-item">
+            <div class="document-header">
+              <span>{{ forloop.counter }}. {{ q.text }}</span>
+            </div>
+            <textarea
+              name="question_{{ q.id }}"
+              rows="3"
+              placeholder="Javobingiz..."
+              style="width:98%;margin-top:8px;padding:10px;border-radius:6px;border:1px solid #cbd5e1;resize:vertical;box-sizing:border-box;"
+            ></textarea>
+          </div>
+        {% endfor %}
+      </div>
+      <div style="text-align:center;margin-top:15px;">
+        <button type="submit"
+                style="padding:10px 24px;border:none;border-radius:8px;background:#2E7D32;color:#fff;font-weight:600;cursor:pointer;">
+          Topshirish
+        </button>
+      </div>
+    {% else %}
+      <div class="alert-warning">Bu nazorat ishi uchun savollar kiritilmagan.</div>
+    {% endif %}
+  </form>
+{% endblock %}
+

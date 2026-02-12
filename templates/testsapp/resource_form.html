@@ -1,0 +1,51 @@
+{% extends "testsapp/base.html" %}
+{% block title %}{% if is_edit %}Resursni tahrirlash{% else %}Resurs qo'shish{% endif %}{% endblock %}
+{% block nav_resources %}active{% endblock %}
+{% block content %}
+  <div class="resource-form-page">
+    <a href="{% url 'testsapp:subject_resources_by_grade' grade %}" class="back-link"><i class="fas fa-arrow-left"></i> Fan resurslariga qaytish</a>
+    <h1>{% if is_edit %}Resursni tahrirlash{% else %}Resurs qo'shish{% endif %} — {{ grade }}-sinf</h1>
+
+    <div class="resource-form-card">
+      <form method="post" action="" enctype="multipart/form-data" class="resource-form">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+              <div class="form-errors">{{ field.errors.0 }}</div>
+            {% endif %}
+            {% if field.name == 'file' and is_edit %}
+              <small class="form-hint">Bo'sh qoldirsangiz, mavjud fayl saqlanadi.</small>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-save"></i> {% if is_edit %}Saqlash{% else %}Qo'shish{% endif %}
+          </button>
+          <a href="{% url 'testsapp:subject_resources_by_grade' grade %}" class="btn-cancel">Bekor qilish</a>
+        </div>
+      </form>
+    </div>
+  </div>
+  <style>
+    .resource-form-page { max-width: 600px; margin: 0 auto; }
+    .resource-form-page .back-link { display: inline-block; margin-bottom: 1rem; color: #1B5E20; text-decoration: none; font-weight: 600; }
+    .resource-form-page .back-link:hover { text-decoration: underline; }
+    .resource-form-page h1 { text-align: center; color: #1B5E20; margin-bottom: 1.5rem; font-size: 1.5rem; }
+    .resource-form-card { background: #E8F5E9; padding: 1.5rem; border-radius: 12px; border: 1px solid #C8E6C9; }
+    .resource-form .form-group { margin-bottom: 1.25rem; }
+    .resource-form label { display: block; font-weight: 600; color: #1B5E20; margin-bottom: 6px; }
+    .resource-form input[type="text"], .resource-form textarea, .resource-form select, .resource-form .form-input { width: 100%; padding: 10px 12px; border: 1px solid #A5D6A7; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+    .resource-form input[type="file"] { padding: 8px; }
+    .resource-form .form-errors { color: #c62828; font-size: 0.9rem; margin-top: 4px; }
+    .resource-form .form-hint { display: block; color: #558B2F; font-size: 0.85rem; margin-top: 4px; }
+    .resource-form .form-actions { display: flex; gap: 12px; margin-top: 1.5rem; flex-wrap: wrap; }
+    .resource-form .btn-submit { background: #2E7D32; color: white; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .resource-form .btn-submit:hover { background: #1B5E20; }
+    .resource-form .btn-cancel { background: #fff; color: #555; padding: 10px 20px; border: 1px solid #ccc; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .resource-form .btn-cancel:hover { background: #f5f5f5; }
+  </style>
+{% endblock %}

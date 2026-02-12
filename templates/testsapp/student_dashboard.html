@@ -1,0 +1,58 @@
+{% extends "testsapp/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+{% block content %}
+  <h1>O'quvchi dashboard</h1>
+
+  {% if not student_class %}
+    <div class="alert-warning">Sizga sinf biriktirilmagan. Admin paneldan sinfni biriktiring.</div>
+  {% else %}
+    <p style="text-align:center;"><b>Sinf:</b> {{ student_class }}</p>
+  {% endif %}
+
+  <div class="document-list">
+    <div class="document-item">
+      <div class="document-header">
+        <a href="{% url 'testsapp:subject_resources_by_grade' student_class.level|default:1 %}">Fan resurslari</a>
+        <a href="{% url 'testsapp:subject_resources_by_grade' student_class.level|default:1 %}" class="download-btn">Ochish</a>
+      </div>
+      <p class="document-desc">1–11 sinflar bo‘yicha kitob va resurslar.</p>
+    </div>
+
+    <div class="document-item">
+      <div class="document-header">
+        <a href="{% url 'testsapp:homework_list' %}">Uyga vazifa</a>
+        <a href="{% url 'testsapp:homework_list' %}" class="download-btn">Ochish</a>
+      </div>
+      <p class="document-desc">Testlar, muddat va natijalar.</p>
+    </div>
+
+    <div class="document-item">
+      <div class="document-header">
+        <a href="{% url 'testsapp:control_work_list' %}">Nazorat ishlari</a>
+        <a href="{% url 'testsapp:control_work_list' %}" class="download-btn">Ochish</a>
+      </div>
+      <p class="document-desc">Savollar, topshirish va o‘qituvchi izohi.</p>
+    </div>
+  </div>
+
+  <h2>Fanlar</h2>
+  {% if subjects %}
+    <div class="document-list">
+      {% for s in subjects %}
+        <div class="document-item">
+          <div class="document-header">
+            <a href="#">{{ forloop.counter }}. {{ s.name }}</a>
+            <a href="{% url 'testsapp:subject_resources_by_grade' student_class.level|default:1 %}" class="download-btn">Resurslar</a>
+          </div>
+          <p class="document-desc">
+            {% if s.teacher %}O‘qituvchi: {{ s.teacher.full_name|default:s.teacher.username }}{% else %}O‘qituvchi biriktirilmagan{% endif %}
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert-warning">Fanlar topilmadi.</div>
+  {% endif %}
+{% endblock %}
+

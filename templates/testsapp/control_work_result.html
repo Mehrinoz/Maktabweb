@@ -1,0 +1,65 @@
+{% extends "testsapp/base.html" %}
+{% block title %}Nazorat natijasi{% endblock %}
+{% block nav_control %}active{% endblock %}
+{% block content %}
+  <h1>Nazorat ishi natijasi: {{ work.title }}</h1>
+
+  <div class="document-list">
+    <div class="document-item">
+      <div class="document-header">
+        <span>O'quvchi: {{ submission.student.full_name|default:submission.student.username }}</span>
+        <span>Ball: {{ submission.score|default:"—" }}</span>
+      </div>
+      {% if submission.teacher_comment %}
+        <p class="document-desc">
+          <b>O'qtuvchi izohi:</b><br>
+          {{ submission.teacher_comment }}
+        </p>
+      {% else %}
+        <p class="document-desc">O'qtuvchi izohi hali yozilmagan.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <h2>Javoblar</h2>
+  {% if answer_submissions %}
+    <div class="document-list">
+      {% for a in answer_submissions %}
+        <div class="document-item">
+          <div class="document-header">
+            <span>{{ forloop.counter }}-savol: {{ a.question.text }}</span>
+            <span><b>Berilgan javob:</b> {{ a.answer_text }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert-warning">Javoblar yo'q.</div>
+  {% endif %}
+
+  {% if request.user.role == 'teacher' or request.user.role == 'admin' %}
+    <h2>Izoh / Ball</h2>
+    <form method="post" action="{% url 'testsapp:control_work_comment' submission.id %}">
+      {% csrf_token %}
+      <div style="margin-bottom:8px;">
+        <label>Ball (ixtiyoriy): 
+          <input name="score" value="{{ submission.score }}"
+                 style="padding:6px 10px;border-radius:6px;border:1px solid #cbd5e1;">
+        </label>
+      </div>
+      <div style="margin-top:8px;">
+        <textarea name="comment"
+                  rows="4"
+                  style="width:100%;padding:10px;border-radius:8px;border:1px solid #cbd5e1;box-sizing:border-box;"
+                  placeholder="Izoh...">{{ submission.teacher_comment }}</textarea>
+      </div>
+      <div style="margin-top:10px;">
+        <button type="submit"
+                style="padding:8px 18px;border:none;border-radius:8px;background:#2E7D32;color:#fff;font-weight:600;cursor:pointer;">
+          Saqlash
+        </button>
+      </div>
+    </form>
+  {% endif %}
+{% endblock %}
+

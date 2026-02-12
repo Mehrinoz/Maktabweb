@@ -1,0 +1,184 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Maktab Ta'lim Vebsayti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/index.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/book.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/auth.css' %}">
+    <style>
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 20px);
+            overflow: hidden;
+            margin: 0;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .slide-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        .slide-btn {
+            background: rgba(255, 255, 255, 0.7);
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .slide-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: scale(1.05);
+        }
+        .content {
+            padding: 20px;
+            height: calc(100vh - 20px);
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <footer class="top-footer">
+        <div class="footer_widget wow fadeInRightBig">
+            <h1>MAKTAB TA'LIM VEBSAYTI </h1>
+        </div>
+    </footer>
+    <div class="container">
+        {% block sidebar %}
+        <div class="sidebar">
+            <header>
+                <div class="logo">
+                    <img src="https://metodistsudak.usite.pro/Dokymenti2021/4.png" alt="Universitet logosi">
+                </div>
+<h1>Maktab Ta'lim Vebsayti </h1>
+            </header>
+            <nav>
+                <ul class="navbar-nav">
+                   {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a href="#" class="btn btn-outline-light nav-link" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Chiqish</a>
+                        <form id="logout-form" action="{% url 'logout' %}" method="post" style="display: none;">
+                            {% csrf_token %}
+                        </form>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Bosh sahifa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'testsapp:subject_resources_by_grade' 1 %}">Fan resurslari</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'testsapp:homework_list' %}">Uyga vazifa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'testsapp:control_work_list' %}">Nazorat ishlari</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'testsapp:dashboard' %}">Dashboard</a></li>
+                    {% if request.user.is_superuser %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">Admin Panel</a></li>
+                    {% endif %}
+                {% else %}
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light nav-link" href="{% url 'login' %}">Kirish</a>
+                    </li>
+                {% endif %}
+
+                </ul>
+            </nav>
+        </div>
+        {% endblock %}
+        <div class="content">
+            {% block hero %}
+            <div class="slideshow-container">
+                <div class="slide active">
+                    <img src="https://static10.tgstat.ru/channels/_0/ac/ac25e51f8d10acf3aa37259b12a8394a.jpg" alt="Ta'lim">
+
+                </div>
+                <div class="slide">
+                    <img src="https://ofigenno.com/wp-content/uploads/posts/t/test-na-znanie-russkogo-yazyka/2.jpg" alt="Maktab">
+                </div>
+                <div class="slide">
+                    <img src="https://www.ircica.org/wp-content/uploads/2023/03/international-conference-on-the-role-of-the-scientific-heritage-of-abu-raykhan-beruni-in-the-development-of-world-science-to-be-organized-by-the-government-of-uzbekistan-in-september-2023.jpg" alt="Ta'lim konferensiyasi">
+
+                </div>
+                <div class="slide-controls">
+                    <button class="slide-btn" onclick="prevSlide()">Oldingi</button>
+                    <button class="slide-btn" onclick="nextSlide()">Keyingi</button>
+                </div>
+            </div>
+            {% endblock %}
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 Ta'lim Platformasi</p>
+        <div class="footer_widget wow fadeInRightBig">
+            <p>Maktab Ta'lim Vebsayti </p>
+        </div>
+    </footer>
+    {% block hero_scripts %}
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function startSlideshow() {
+            slideInterval = setInterval(nextSlide, 3000);
+        }
+
+        function stopSlideshow() {
+            clearInterval(slideInterval);
+        }
+
+        // Start automatic slideshow
+        startSlideshow();
+
+        // Add event listeners for manual controls
+        document.querySelector('.slide-controls').addEventListener('mouseenter', stopSlideshow);
+        document.querySelector('.slide-controls').addEventListener('mouseleave', startSlideshow);
+
+        // Make functions globally available
+        window.nextSlide = nextSlide;
+        window.prevSlide = prevSlide;
+    });
+    </script>
+    {% endblock %}
+</body>
+</html>

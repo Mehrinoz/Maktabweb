@@ -1,0 +1,9 @@
+{% extends 'mainapp/base_auth.html' %}
+{% load static %}
+{% block title %}Log out sahifasi{% endblock title %}
+{% block content %}
+    <h1 style="text-align: center;">Web saxifadan chiqdingiz</h1>
+
+    <h1 style="text-align: center;">Siz logged out qildingiz <a href="{% url 'login' %}" class="btn btn-success">Qayta kirish</a></h1>
+
+{% endblock %}

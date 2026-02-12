@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Ta'lim platformasi{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/book.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    .grade-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 18px;}
+    .grade-tab{display:inline-block;padding:8px 14px;border-radius:999px;background:#e8f5e9;color:#1B5E20;text-decoration:none;border:1px solid #c8e6c9;font-weight:600;}
+    .grade-tab.active{background:#2E7D32;color:#fff;border-color:#2E7D32;}
+    .top-actions{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0 0;}
+    .top-actions .btn-add{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;background:#2E7D32;color:#fff;text-decoration:none;font-weight:600;font-size:0.95rem;}
+    .top-actions .btn-add:hover{background:#1B5E20;color:#fff;}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <ul>
+        <li><a href="{% url 'index' %}" class="{% block nav_home %}{% endblock %}">Bosh sahifa</a></li>
+        <li><a href="{% url 'testsapp:subject_resources_by_grade' 1 %}" class="{% block nav_resources %}{% endblock %}">Fan resurslari</a></li>
+        <li><a href="{% url 'testsapp:homework_list' %}" class="{% block nav_homework %}{% endblock %}">Uyga vazifa</a></li>
+        <li><a href="{% url 'testsapp:control_work_list' %}" class="{% block nav_control %}{% endblock %}">Nazorat ishlari</a></li>
+        {% if user.is_authenticated and user.role != 'student' %}
+          <li><a href="{% url 'testsapp:dashboard' %}" class="{% block nav_dashboard %}{% endblock %}">Dashboard</a></li>
+        {% endif %}
+        {% if user.is_authenticated %}
+          <li>
+            <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Chiqish</a>
+            <form id="logout-form" action="{% url 'logout' %}" method="post" style="display:none;">
+              {% csrf_token %}
+            </form>
+          </li>
+        {% else %}
+          <li><a href="{% url 'login' %}">Kirish</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    {% if messages %}
+      <div style="margin: 10px 0;">
+        {% for message in messages %}
+          <div class="alert-warning">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
+

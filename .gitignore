@@ -1,0 +1,27 @@
+### Python ###
+__pycache__/
+*.py[cod]
+*$py.class
+
+### Django ###
+db.sqlite3
+media/
+staticfiles/
+
+### Virtualenv ###
+venv/
+env/
+.env/
+
+### IDE / Editor ###
+.idea/
+.vscode/
+.cursor/
+
+### OS ###
+*.log
+*.pot
+*.pyc
+Thumbs.db
+.DS_Store
+

@@ -1,0 +1,52 @@
+{% extends "testsapp/base.html" %}
+{% block title %}{% if is_edit %}Savolni tahrirlash{% else %}Savol qo'shish{% endif %}{% endblock %}
+{% block nav_questions %}active{% endblock %}
+{% block content %}
+  <div class="homework-form-page">
+    <a href="{% url 'testsapp:question_task_list' %}" class="back-link"><i class="fas fa-arrow-left"></i> Savollarga qaytish</a>
+    <h1>{% if is_edit %}Savolni tahrirlash{% else %}Savol qo'shish{% endif %} — {{ school_class }}</h1>
+
+    <div class="homework-form-card">
+      <form method="post" action="" enctype="multipart/form-data" class="homework-form">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+              <div class="form-errors">{{ field.errors.0 }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-save"></i> {% if is_edit %}Saqlash{% else %}Qo'shish{% endif %}
+          </button>
+          <a href="{% url 'testsapp:question_task_list' %}" class="btn-cancel">Bekor qilish</a>
+        </div>
+      </form>
+    </div>
+  </div>
+  <style>
+    .homework-form-page { max-width: 640px; margin: 0 auto; }
+    .homework-form-page .back-link { display: inline-block; margin-bottom: 1rem; color: #1B5E20; text-decoration: none; font-weight: 600; }
+    .homework-form-page .back-link:hover { text-decoration: underline; }
+    .homework-form-page h1 { text-align: center; color: #1B5E20; margin-bottom: 1.5rem; font-size: 1.5rem; }
+    .homework-form-card { background: #E8F5E9; padding: 1.5rem; border-radius: 12px; border: 1px solid #C8E6C9; }
+    .homework-form .form-group { margin-bottom: 1.25rem; }
+    .homework-form label { display: block; font-weight: 600; color: #1B5E20; margin-bottom: 6px; }
+    .homework-form input[type="text"],
+    .homework-form input[type="number"],
+    .homework-form textarea,
+    .homework-form select,
+    .homework-form .form-input { width: 100%; padding: 10px 12px; border: 1px solid #A5D6A7; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+    .homework-form input[type="file"] { padding: 8px; background:#fff; }
+    .homework-form .form-errors { color: #c62828; font-size: 0.9rem; margin-top: 4px; }
+    .homework-form .form-actions { display: flex; gap: 12px; margin-top: 1.5rem; flex-wrap: wrap; }
+    .homework-form .btn-submit { background: #2E7D32; color: white; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .homework-form .btn-submit:hover { background: #1B5E20; }
+    .homework-form .btn-cancel { background: #fff; color: #555; padding: 10px 20px; border: 1px solid #ccc; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .homework-form .btn-cancel:hover { background: #f5f5f5; }
+  </style>
+{% endblock %}
+

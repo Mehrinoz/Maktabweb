@@ -1,0 +1,98 @@
+{% extends "testsapp/base.html" %}
+{% block title %}Natija — {{ student.full_name|default:student.username }}{% endblock %}
+{% block nav_questions %}active{% endblock %}
+{% block content %}
+  <div style="max-width: 900px; margin: 0 auto;">
+    <a href="{% url 'testsapp:question_task_detail' task.id %}" class="back-link" style="display:inline-block;margin-bottom:1rem;color:#1B5E20;text-decoration:none;font-weight:600;">
+      <i class="fas fa-arrow-left"></i> Savolga qaytish
+    </a>
+
+    <div class="homework-form-card" style="margin-bottom:18px;">
+      <h1 style="text-align:center;color:#1B5E20;font-size:1.25rem;">{{ task.title }}</h1>
+      <p style="text-align:center;margin-bottom:0;">
+        <b>Fan:</b> {{ task.subject.name }} | <b>Sinf:</b> {{ task.school_class }}
+      </p>
+    </div>
+
+    <h2 style="color:#1B5E20; margin-bottom:10px;">{{ student.full_name|default:student.username }} — urinishlari</h2>
+
+    {% if attempts %}
+      <div class="document-list">
+        {% for s in attempts %}
+          <div class="document-item">
+            <div class="document-header">
+              <span>{{ s.attempt_number }}-urinish ({{ s.created_at|date:"d.m.Y, H:i" }})</span>
+            </div>
+            <p class="document-desc">
+              <span class="download-row download-row--column">
+                <a href="{{ s.student_file.url }}" class="download-btn">O'quvchi faylini yuklab olish</a>
+                {% if s.teacher_file %}
+                  <a href="{{ s.teacher_file.url }}" class="download-btn">O'qituvchi faylini yuklab olish</a>
+                {% endif %}
+              </span>
+              {% if s.teacher_comment %}
+                <br><b>O'qituvchi izohi:</b> {{ s.teacher_comment }}
+              {% endif %}
+            </p>
+            <form method="post" enctype="multipart/form-data" class="homework-form" style="margin-top:8px;">
+              {% csrf_token %}
+              <input type="hidden" name="submission_id" value="{{ s.id }}">
+              <div class="form-group file-upload-row">
+                <label>Yangi o'qituvchi fayli (ixtiyoriy)</label>
+                <div class="file-upload-inner">
+                  <label class="file-upload-button">
+                    Fayl tanlash
+                    <input type="file" name="teacher_file">
+                  </label>
+                  <span class="file-upload-name" data-placeholder="Fayl tanlanmagan">Fayl tanlanmagan</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Izoh (ixtiyoriy)</label>
+                <textarea name="comment" rows="2" class="form-input">{{ s.teacher_comment }}</textarea>
+              </div>
+              <div class="form-group">
+                <label>Ball (ixtiyoriy)</label>
+                <input type="number" name="score" value="{{ s.score }}" class="form-input">
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-submit">Saqlash</button>
+              </div>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert-warning">Urinishlar topilmadi.</div>
+    {% endif %}
+  </div>
+
+  <script>
+    (function() {
+      const wrappers = document.querySelectorAll('.file-upload-inner input[type="file"]');
+      wrappers.forEach(function(input) {
+        const nameSpan = input.closest('.file-upload-inner').querySelector('.file-upload-name');
+        input.addEventListener('change', function() {
+          const fileName = this.files && this.files.length ? this.files[0].name : nameSpan.dataset.placeholder;
+          nameSpan.textContent = fileName;
+        });
+      });
+    })();
+  </script>
+
+  <style>
+    .download-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .download-row--column{ flex-direction:column; align-items:flex-start; }
+    .file-upload-row .file-upload-inner{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .file-upload-button{ position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; padding:9px 16px; border-radius:8px; background:#2E7D32; color:#fff; font-weight:600; cursor:pointer; font-size:0.95rem; }
+    .file-upload-button input[type="file"]{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+    .file-upload-name{ min-width:160px; padding:8px 12px; border-radius:8px; border:1px solid #A5D6A7; background:#fff; font-size:0.9rem; color:#444; }
+    .homework-form .form-group{ margin-bottom:10px; }
+    .homework-form label{ display:block; font-weight:600; color:#1B5E20; margin-bottom:4px; }
+    .homework-form .form-input, .homework-form textarea, .homework-form input[type="number"]{ width:100%; padding:8px 10px; border-radius:8px; border:1px solid #A5D6A7; box-sizing:border-box; font-size:0.95rem; }
+    .homework-form textarea{ min-height:60px; resize:vertical; }
+    .homework-form .form-actions{ display:flex; justify-content:flex-end; margin-top:8px; }
+    .homework-form .btn-submit{ background:#2E7D32; color:#fff; padding:8px 18px; border:none; border-radius:8px; font-weight:600; cursor:pointer; }
+    .homework-form .btn-submit:hover{ background:#1B5E20; }
+  </style>
+{% endblock %}
